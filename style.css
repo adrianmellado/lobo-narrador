@@ -1,0 +1,397 @@
+:root {
+  --primary: #ef4444;
+  --primary-dark: #5d0d0d;
+  --accent: #fbbf24;
+  --bg-dark: #05070a;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: 
+    radial-gradient(circle at 50% -20%, #2d1b1b 0%, transparent 50%),
+    radial-gradient(circle at center, #111827 0%, #05070d 100%);
+  color: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* Tipografía moderna */
+h1, h2, h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  background: linear-gradient(to bottom, #fff, #9ca3af);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+}
+
+/* Contenedores estilo "Glass" */
+section, #mainContent {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+/* Botones con estilo Neobrutalista/Moderno */
+button {
+  width: 100%; /* Mejor para móvil */
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 16px 24px;
+  margin: 8px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Botón secundario/Lobo */
+button.secondary {
+  background: var(--bg-dark);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Estado Seleccionado (Cupido/Niño) */
+button.selected {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  background: var(--accent);
+  animation: pulse 1.5s infinite;
+}
+
+button.selectedDeath {
+  outline: 3px solid var(--card-bg);
+  outline-offset: 2px;
+  background: var(--card-bg);
+  color: #000;
+  animation: pulse 1.5s infinite;
+}
+
+button:disabled {
+  background: #1f2937 !important;
+  color: #4b5563 !important;
+  border: 1px dashed #374151 !important;
+  transform: none !important;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+
+.role-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ccc;
+  flex-shrink: 0;
+}
+
+.btn-info {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-info:hover {
+  transform: scale(1.2);
+}
+
+/* Inputs elegantes */
+input {
+  width: 100%;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--glass-border);
+  padding: 14px;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+input#playerName {
+  border-radius: 12px;
+}
+
+.role-row {
+    margin-bottom: 15px;
+}
+
+.role-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.role-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+  text-align: center;
+  height: 100%;
+}
+
+.role-label:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.role-label.active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.role-label input {
+  display: none; /* Escondemos el check feo de HTML */
+}
+
+#rolesSelector {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas en móvil para ahorrar espacio */
+    gap: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+@media (max-width: 400px) {
+    #rolesSelector {
+        grid-template-columns: 1fr; /* Una columna si la pantalla es muy pequeña */
+    }
+}
+
+/* Cuadrícula para la selección de jugadores en Noche/Día */
+.grid-players {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+@media (max-width: 380px) {
+  .grid-players {
+    grid-template-columns: 1fr; /* 1 columna si el móvil es muy estrecho */
+  }
+}
+
+.role-checkbox-item label:hover {
+    background: rgba(255,255,255,0.1) !important;
+}
+
+#playerList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+#playerList input:focus {
+    outline: none;
+    background: rgba(255,255,255,0.1) !important;
+    border-radius: 4px;
+}
+
+/* Lista de jugadores */
+ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+li {
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.03);
+  margin-bottom: 8px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Overlay de Ganador/Alerta */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 10, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+#overlay>div {
+  background: linear-gradient(145deg, #1f2937, #111827);
+  padding: 40px;
+  border-radius: 32px;
+  border: 1px solid var(--accent);
+  max-width: 80%;
+  max-width: 500px;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+#overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#overlay.show div {
+  transform: translateY(0);
+}
+
+.hidden { display: none !important; }
+
+.text-accent { color: var(--accent); }
+
+/* Modo Setup (Botones Narrador/Secreto) */
+.mode-btn { border: none; padding: 10px; border-radius: 8px; flex: 1; transition: all 0.2s; font-size: 1rem; font-weight: bold; }
+.mode-btn-active { background: var(--accent); color: black; }
+.mode-btn-inactive { background: #374151; color: white; }
+
+/* Panel de Modo Secreto */
+.secret-panel { background: rgba(30, 41, 59, 0.9); padding: 25px; border-radius: 12px; text-align: center; border: 1px solid #475569; }
+.secret-panel h3 { color: var(--accent); margin-top: 0; }
+.secret-panel-desc { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px; }
+.secret-input { border-radius: 12px; }
+
+/* Pantalla Oculta (Pasar Móvil) */
+.pass-screen { background: #7f1d1d; padding: 40px 20px; border-radius: 12px; text-align: center; border: 2px solid #ef4444; }
+.pass-screen h2 { color: white; margin-top: 0; }
+.pass-screen p { color: #fca5a5; font-size: 1.1rem; margin-bottom: 30px; }
+
+/* Botones genéricos de acción */
+.btn-success { background: #10b981; color: white; width: 100%; padding: 15px; font-size: 1.1rem; border-radius: 8px; }
+.btn-danger { background: #ef4444; color: white; margin-top: 15px; }
+.btn-cancel { background: var(--accent); color: black; margin-top: 15px; }
+.btn-white { background: white; color: #7f1d1d; width: 100%; padding: 15px; font-size: 1.1rem; margin-bottom: 15px; border-radius: 8px; font-weight: bold; }
+.btn-accent { background: var(--accent); color: black; width: 100%; padding: 15px; font-size: 1.1rem; border-radius: 8px; font-weight: bold; }
+.btn-small { width: auto; padding: 6px 12px; font-size: 11px; background: #374151; color: white; border-radius: 6px; }
+.btn-overlay { background: #10b981; color: white; padding: 10px 30px; margin-top: 15px; border-radius: 8px;}
+
+/* Tarjetas de Jugadores (Ajustes de Narrador) */
+.player-instruction { color: var(--accent); font-size: 0.85rem; margin-bottom: 15px; }
+.player-card { display: flex; flex-direction: column; margin-bottom: 15px; background: rgba(255, 255, 255, 0.05); padding: 10px 15px; border-radius: 12px; }
+.player-card-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 8px; }
+.player-input-name { background: transparent; border: none; color: #f8fafc; font-weight: bold; font-size: 1.1rem; margin: 0; padding: 0; width: 65%; }
+.player-actions { display: flex; gap: 10px; align-items: center; }
+.player-select-role { padding: 8px; border-radius: 6px; background: #1e293b; color: white; border: 1px solid #475569; cursor: pointer; flex-shrink: 0; }
+
+/* Iconos de acciones en tarjetas */
+.btn-icon { width: auto; margin: 0; padding: 4px 8px; font-size: 16px; border: none; cursor: pointer; background: transparent; }
+.btn-alguacil { color: #4b5563; opacity: 0.2; }
+.btn-alguacil.active { opacity: 1; }
+.btn-remove { color: #ef4444; }
+
+/* Lógica Nocturna */
+.night-instruction { background: rgba(251, 191, 36, 0.1); border: 1px solid var(--accent); padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+.night-instruction h3 { margin-top: 0; color: var(--accent); }
+.night-instruction p { font-size: 0.95rem; line-height: 1.4; margin-bottom: 0; }
+.witch-panel { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9em; display: flex; justify-content: space-around; text-align: center; }
+.witch-note { color: #fca5a5; font-size: 0.9rem; text-align: center; margin-top: 0; }
+.potion-active { color: var(--accent); font-weight: bold; }
+
+/* Panel de Día */
+.day-header { display: flex; justify-content: space-between; align-items: center; }
+.day-header h3 { margin: 0; }
+.day-list { text-align: left; margin-top: 15px; padding-left: 0; list-style: none; }
+.day-item-dead { border-left: 4px solid #991b1b; background: rgba(153, 27, 27, 0.1); padding: 10px; border-radius: 8px; margin-bottom: 5px; }
+.dead-name { text-decoration: line-through; color: #f87171; }
+.dead-cause { color: #fca5a5; }
+
+.day-item-alive { padding: 10px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+.day-item-alive.normal { border-left: 4px solid #10b981; }
+.day-item-alive.selected { border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+.btn-lynch { width: auto; background: #991b1b; color: white; font-size: 11px; padding: 5px 10px; border: none; }
+.btn-lynch.selected { background: #7f1d1d; border: 2px solid white; }
+
+/* Fin de Partida / Overlay */
+.overlay-content { padding: 20px; text-align: center; }
+.overlay-divider { opacity: 0.2; border: 0; border-top: 1px solid white; margin: 15px 0; }
+.victory-emoji { font-size: 3rem; margin-bottom: 0; }
+.victory-title { color: var(--accent); margin-top: 10px; }
+.victory-text { font-size: 1.2rem; }
+
+
+footer {
+  margin-top: 40px;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.footer-credits {
+  margin-bottom: 10px;
+}
+
+.footer-credits strong .btn-ig {
+  color: #ccc;
+}
+
+.btn-donate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f87171; /* Un tono rojizo/corazón que destaca */
+  padding: 8px 15px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.btn-donate:hover {
+  background: #f87171;
+  color: white;
+  box-shadow: 0 0 15px rgba(248, 113, 113, 0.4);
+  transform: translateY(-2px);
+}

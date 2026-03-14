@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Castonegro Narrador</title>
+  <link rel="icon" type="image/x-icon" href="wolf.ico">
+  <link rel="apple-touch-icon" href="wolf.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <audio id="ambientSound" loop></audio>
+  <audio id="nightAudio" src="sounds/night.mp3" loop></audio>
+
+  <div id="app">
+
+    <section id="setup">
+        <h1>🐺 Nueva Partida</h1>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <button id="btnNarrator" onclick="toggleSetupMode('narrator')" class="mode-btn mode-btn-active">👁️ Modo Narrador</button>
+          <button id="btnSecret" onclick="toggleSetupMode('secret')" class="mode-btn mode-btn-inactive">🕵️ Modo Secreto</button>
+        </div>
+
+        <div id="addPlayerDiv">
+          <input type="text" id="playerName" placeholder="Nombre del jugador..." onkeyup="if(event.key === 'Enter') addPlayer()">
+          <button onclick="addPlayer()">Añadir</button>
+        </div>
+        <ul id="playerList"></ul>
+
+        <button id="btnStartGame" onclick="finalizeAssignment()" class="mode-btn-active">Empezar Partida</button>
+    </section>
+
+    <section id="game" class="hidden">
+      <h2 id="phaseTitle"></h2>
+      <div id="mainContent"></div>
+    </section>
+
+    <footer>
+      <div class="footer-credits">
+        Desarrollado con 🐺 por <strong><a href="https://www.instagram.com/adrianmellado99/" target="_blank" class="btn-ig">Adrián Mellado</a></strong>
+      </div>
+      <a href="https://paypal.me/adrianmellado06" target="_blank" class="btn-donate">
+        <span>☕</span> ¿Te gusta la app? Invítame a un café
+      </a>
+    </footer>
+
+  </div>
+
+  <script src="roles.js"></script>
+  <script src="engine.js"></script>
+  <div id="overlay"></div>
+</body>
+</html>
